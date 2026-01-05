@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>커리어하이 제안서 만들기</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: #0066FF;
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .form-container {
+            padding: 40px;
+        }
+        
+        .step {
+            margin-bottom: 30px;
+        }
+        
+        .step-number {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            background: #0066FF;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .step-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: #555;
+            margin-bottom: 8px;
+        }
+        
+        label .required {
+            color: #ff4444;
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+        
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #0066FF;
+            box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.1);
+        }
+        
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .helper-text {
+            font-size: 12px;
+            color: #999;
+            margin-top: 5px;
+        }
+        
+        .generate-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #0066FF 0%, #0052CC 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0, 102, 255, 0.3);
+        }
+        
+        .generate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 102, 255, 0.4);
+        }
+        
+        .generate-btn:active {
+            transform: translateY(0);
+        }
+        
+        .generate-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .loading.active {
+            display: block;
+        }
+        
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #0066FF;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .preview-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .preview-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .preview-content {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📄 제안서 자동 만들기</h1>
+            <p>아래 내용만 입력하면 PowerPoint 파일이 뚝딱!</p>
+        </div>
+        
+        <div class="form-container">
+            <form id="proposalForm">
+                <!-- STEP 1 -->
+                <div class="step">
+                    <div class="step-title">
+                        <span class="step-number">1</span>
+                        어느 학교인가요?
+                    </div>
+                    <div class="input-group">
+                        <label>
+                            학교 이름 <span class="required">*</span>
+                        </label>
+                        <input 
+                            type="text" 
+                            name="partner_name" 
+                            placeholder="예: 서울대학교"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <!-- STEP 2 -->
+                <div class="step">
+                    <div class="step-title">
+                        <span class="step-number">2</span>
+                        프로그램 이름은?
+                    </div>
+                    <div class="input-group">
+                        <label>
+                            프로그램명 <span class="required">*</span>
+                        </label>
+                        <input 
+                            type="text" 
+                            name="program_name" 
+                            placeholder="예: 2025 겨울방학 금융권 프로그램"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <!-- STEP 3 -->
+                <div class="step">
+                    <div class="step-title">
+                        <span class="step-number">3</span>
+                        언제 하나요?
+                    </div>
+                    <div class="input-group">
+                        <label>날짜 <span class="required">*</span></label>
+                        <input 
+                            type="text" 
+                            name="date" 
+                            placeholder="예: 2025년 1월"
+                            required
+                        >
+                    </div>
+                    <div class="input-group">
+                        <label>일정</label>
+                        <input 
+                            type="text" 
+                            name="schedule" 
+                            placeholder="예: 1월 14일 ~ 1월 21일"
+                        >
+                    </div>
+                </div>
+
+                <!-- STEP 4 -->
+                <div class="step">
+                    <div class="step-title">
+                        <span class="step-number">4</span>
+                        몇 명이 참여하나요?
+                    </div>
+                    <div class="input-group">
+                        <label>참여 인원</label>
+                        <input 
+                            type="number" 
+                            name="participants" 
+                            placeholder="예: 100"
+                        >
+                        <div class="helper-text">숫자만 입력하세요</div>
+                    </div>
+                </div>
+
+                <!-- STEP 5 -->
+                <div class="step">
+                    <div class="step-title">
+                        <span class="step-number">5</span>
+                        수업 내용
+                    </div>
+                    <div class="input-group">
+                        <label>프로그램 목표</label>
+                        <textarea 
+                            name="objectives" 
+                            placeholder="예:&#10;• 금융권 취업 준비 방법 이해&#10;• 자기소개서 작성법 습득"
+                        ></textarea>
+                    </div>
+                    <div class="input-group">
+                        <label>커리큘럼</label>
+                        <textarea 
+                            name="curriculum" 
+                            placeholder="예:&#10;1주차: 금융권 이해하기&#10;2주차: 자소서 작성&#10;3주차: 면접 준비"
+                        ></textarea>
+                    </div>
+                </div>
+
+                <!-- STEP 6 -->
+                <div class="step">
+                    <div class="step-title">
+                        <span class="step-number">6</span>
+                        비용
+                    </div>
+                    <div class="input-group">
+                        <label>강의료 (원)</label>
+                        <input 
+                            type="number" 
+                            name="price" 
+                            placeholder="예: 2000000"
+                        >
+                        <div class="helper-text">숫자만 입력하세요 (예: 200만원 → 2000000)</div>
+                    </div>
+                </div>
+
+                <!-- STEP 7 -->
+                <div class="step">
+                    <div class="step-title">
+                        <span class="step-number">7</span>
+                        강사 정보
+                    </div>
+                    <div class="input-group">
+                        <label>강사 이름</label>
+                        <input 
+                            type="text" 
+                            name="mentor_name" 
+                            placeholder="예: 박철오"
+                        >
+                    </div>
+                    <div class="input-group">
+                        <label>강사 직책</label>
+                        <input 
+                            type="text" 
+                            name="mentor_position" 
+                            placeholder="예: 커리어하이 대표"
+                        >
+                    </div>
+                </div>
+
+                <!-- 미리보기 -->
+                <div class="preview-section">
+                    <div class="preview-title">📋 입력한 내용 확인</div>
+                    <div class="preview-content" id="preview">
+                        내용을 입력하면 여기에 미리보기가 나타납니다
+                    </div>
+                </div>
+
+                <!-- 생성 버튼 -->
+                <button type="submit" class="generate-btn" id="generateBtn">
+                    🎉 PowerPoint 파일 만들기
+                </button>
+            </form>
+
+            <!-- 로딩 -->
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>제안서를 만들고 있습니다...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- PptxGenJS 라이브러리 -->
+    <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+    
+    <script>
+        // 실시간 미리보기
+        const form = document.getElementById('proposalForm');
+        const preview = document.getElementById('preview');
+        
+        form.addEventListener('input', function() {
+            const data = new FormData(form);
+            let text = '';
+            
+            const partner = data.get('partner_name');
+            const program = data.get('program_name');
+            const date = data.get('date');
+            
+            if (partner) text += `학교: ${partner}\n`;
+            if (program) text += `프로그램: ${program}\n`;
+            if (date) text += `날짜: ${date}`;
+            
+            preview.textContent = text || '내용을 입력하면 여기에 미리보기가 나타납니다';
+        });
+        
+        // 폼 제출
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // 버튼 비활성화
+            const btn = document.getElementById('generateBtn');
+            const loading = document.getElementById('loading');
+            
+            btn.disabled = true;
+            loading.classList.add('active');
+            
+            // 데이터 수집
+            const formData = new FormData(form);
+            const data = {};
+            formData.forEach((value, key) => {
+                data[key] = value;
+            });
+            
+            try {
+                // PowerPoint 생성
+                await generatePPTX(data);
+                
+                alert('✅ PowerPoint 파일이 다운로드됩니다!');
+            } catch (error) {
+                alert('❌ 오류가 발생했습니다: ' + error.message);
+            } finally {
+                btn.disabled = false;
+                loading.classList.remove('active');
+            }
+        });
+        
+        // PowerPoint 생성 함수
+        async function generatePPTX(data) {
+            let pptx = new PptxGenJS();
+            
+            // 슬라이드 크기 설정 (16:9)
+            pptx.layout = 'LAYOUT_16x9';
+            
+            // ========== 슬라이드 1: 표지 ==========
+            let slide1 = pptx.addSlide();
+            
+            // 배경색
+            slide1.background = { color: '0066FF' };
+            
+            // 제목
+            slide1.addText('커리어하이 프로그램 제안서', {
+                x: 0.5,
+                y: 1.0,
+                w: 9,
+                h: 0.5,
+                fontSize: 18,
+                color: 'FFFFFF',
+                align: 'center'
+            });
+            
+            // 학교명
+            slide1.addText(`[${data.partner_name || ''}]`, {
+                x: 0.5,
+                y: 2.0,
+                w: 9,
+                h: 0.8,
+                fontSize: 36,
+                bold: true,
+                color: 'FFFFFF',
+                align: 'center'
+            });
+            
+            // 프로그램명
+            slide1.addText(data.program_name || '', {
+                x: 0.5,
+                y: 3.0,
+                w: 9,
+                h: 1.5,
+                fontSize: 48,
+                bold: true,
+                color: 'FFFFFF',
+                align: 'center',
+                breakLine: true
+            });
+            
+            // 회사 정보
+            slide1.addText('크래커박스 주식회사\n02-786-8600\neunyi@careerhigh.co.kr', {
+                x: 0.5,
+                y: 5.0,
+                w: 9,
+                h: 0.8,
+                fontSize: 14,
+                color: 'FFFFFF',
+                align: 'center',
+                lineSpacing: 20
+            });
+            
+            // ========== 슬라이드 2: 목차 ==========
+            let slide2 = pptx.addSlide();
+            
+            slide2.addText('CONTENTS', {
+                x: 0.5,
+                y: 0.5,
+                w: 9,
+                h: 0.6,
+                fontSize: 32,
+                bold: true,
+                color: '0066FF'
+            });
+            
+            // 구분선
+            slide2.addShape(pptx.ShapeType.rect, {
+                x: 0.5,
+                y: 1.2,
+                w: 9,
+                h: 0.05,
+                fill: { color: '0066FF' }
+            });
+            
+            const contents = [
+                '1. 커리어하이 소개',
+                '2. 프로그램 소개',
+                '3. 운영 방식',
+                '4. 참여 멘토 프로필'
+            ];
+            
+            contents.forEach((item, index) => {
+                slide2.addText(item, {
+                    x: 1.0,
+                    y: 2.0 + (index * 0.6),
+                    w: 8,
+                    h: 0.5,
+                    fontSize: 20,
+                    color: '333333'
+                });
+            });
+            
+            // ========== 슬라이드 3: 프로그램 개요 ==========
+            let slide3 = pptx.addSlide();
+            
+            slide3.addText('프로그램 개요', {
+                x: 0.5,
+                y: 0.5,
+                w: 9,
+                h: 0.6,
+                fontSize: 32,
+                bold: true,
+                color: '0066FF'
+            });
+            
+            slide3.addShape(pptx.ShapeType.rect, {
+                x: 0.5,
+                y: 1.2,
+                w: 9,
+                h: 0.05,
+                fill: { color: '0066FF' }
+            });
+            
+            // 표 데이터
+            const rows = [
+                [
+                    { text: '프로그램명', options: { fill: 'A8D5FF', bold: true } },
+                    { text: data.program_name || '', options: {} }
+                ],
+                [
+                    { text: '일정', options: { fill: 'A8D5FF', bold: true } },
+                    { text: data.schedule || '', options: {} }
+                ],
+                [
+                    { text: '참여 인원', options: { fill: 'A8D5FF', bold: true } },
+                    { text: `${data.participants || ''}명`, options: {} }
+                ],
+                [
+                    { text: '강의료', options: { fill: 'A8D5FF', bold: true } },
+                    { text: data.price ? `${Number(data.price).toLocaleString()}원` : '', options: {} }
+                ],
+                [
+                    { text: '강사', options: { fill: 'A8D5FF', bold: true } },
+                    { text: data.mentor_name || '', options: {} }
+                ]
+            ];
+            
+            slide3.addTable(rows, {
+                x: 0.5,
+                y: 1.8,
+                w: 9,
+                h: 3.5,
+                fontSize: 16,
+                border: { pt: 1, color: 'CCCCCC' }
+            });
+            
+            // ========== 슬라이드 4: 커리큘럼 ==========
+            let slide4 = pptx.addSlide();
+            
+            slide4.addText('프로그램 커리큘럼', {
+                x: 0.5,
+                y: 0.5,
+                w: 9,
+                h: 0.6,
+                fontSize: 32,
+                bold: true,
+                color: '0066FF'
+            });
+            
+            slide4.addShape(pptx.ShapeType.rect, {
+                x: 0.5,
+                y: 1.2,
+                w: 9,
+                h: 0.05,
+                fill: { color: '0066FF' }
+            });
+            
+            slide4.addText(data.curriculum || '커리큘럼 내용이 없습니다.', {
+                x: 0.5,
+                y: 1.8,
+                w: 9,
+                h: 4,
+                fontSize: 16,
+                color: '333333',
+                align: 'left',
+                valign: 'top'
+            });
+            
+            // ========== 슬라이드 5: 멘토 프로필 ==========
+            let slide5 = pptx.addSlide();
+            
+            slide5.addText('참여 멘토 프로필', {
+                x: 0.5,
+                y: 0.5,
+                w: 9,
+                h: 0.6,
+                fontSize: 32,
+                bold: true,
+                color: '0066FF'
+            });
+            
+            slide5.addShape(pptx.ShapeType.rect, {
+                x: 0.5,
+                y: 1.2,
+                w: 9,
+                h: 0.05,
+                fill: { color: '0066FF' }
+            });
+            
+            slide5.addText(data.mentor_name || '', {
+                x: 0.5,
+                y: 2.0,
+                w: 9,
+                h: 0.5,
+                fontSize: 28,
+                bold: true,
+                color: '0066FF'
+            });
+            
+            slide5.addText(data.mentor_position || '', {
+                x: 0.5,
+                y: 2.6,
+                w: 9,
+                h: 0.4,
+                fontSize: 18,
+                color: '666666'
+            });
+            
+            // 파일 저장
+            const filename = `커리어하이_제안서_${data.partner_name || '학교'}_${data.date || ''}.pptx`;
+            await pptx.writeFile({ fileName: filename });
+        }
+    </script>
+</body>
+</html>
