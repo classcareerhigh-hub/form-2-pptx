@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>커리어하이 제안서 생성기 v2.5 (완전판)</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap');
+        
+        :root {
+            --primary-blue: #0066FF;
+            --dark-blue: #004098;
+            --light-blue: #E8F4FF;
+            --text-dark: #1a1a1a;
+            --text-gray: #555555;
+            --border-gray: #E0E0E0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 920px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--dark-blue) 100%);
+            color: white;
+            padding: 50px;
+            position: relative;
+        }
+        
+        .header::after {
+            content: 'v2.5';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.2);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+        
+        .header h1 { 
+            font-size: 36px; 
+            font-weight: 900; 
+            margin-bottom: 12px; 
+            text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        
+        .header p { opacity: 0.9; font-size: 16px; font-weight: 300; }
+
+        .form-container { padding: 50px; }
+        
+        .section { 
+            margin-bottom: 45px; 
+            padding-bottom: 35px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        .section:last-child { border-bottom: none; }
+        
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .section-number {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 900;
+            margin-right: 15px;
+            box-shadow: 0 4px 12px rgba(0,102,255,0.25);
+        }
+        
+        .section-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+        
+        .input-group { margin-bottom: 22px; }
+        
+        label { 
+            display: block; 
+            font-weight: 600; 
+            margin-bottom: 10px; 
+            font-size: 14px; 
+            color: var(--text-dark);
+        }
+        
+        label .badge {
+            display: inline-block;
+            background: var(--light-blue);
+            color: var(--primary-blue);
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-size: 11px;
+            margin-left: 6px;
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid var(--border-gray);
+            border-radius: 8px;
+            font-family: 'Noto Sans KR', sans-serif;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 4px rgba(0,102,255,0.08);
+        }
+
+        textarea { 
+            min-height: 140px; 
+            resize: vertical; 
+            line-height: 1.7;
+        }
+
+        .helper-text {
+            font-size: 12px;
+            color: #888;
+            margin-top: 6px;
+        }
+
+        .example-box {
+            background: #f8f9fa;
+            border-left: 3px solid var(--primary-blue);
+            padding: 16px;
+            margin-top: 10px;
+            border-radius: 6px;
+            font-size: 13px;
+            color: #666;
+            line-height: 1.7;
+        }
+
+        .file-upload {
+            position: relative;
+            border: 2px dashed var(--border-gray);
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .file-upload:hover { 
+            border-color: var(--primary-blue); 
+            background: var(--light-blue);
+        }
+        
+        .file-upload input[type="file"] {
+            position: absolute; 
+            top: 0; left: 0; 
+            width: 100%; height: 100%; 
+            opacity: 0; 
+            cursor: pointer;
+        }
+        
+        .file-upload-text { 
+            color: #888; 
+            font-size: 14px;
+        }
+        
+        .file-upload-icon {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,102,255,0.3);
+        }
+        
+        .btn:hover { 
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,102,255,0.4);
+        }
+        
+        .btn:disabled { 
+            background: #ccc; 
+            cursor: not-allowed; 
+            transform: none;
+            box-shadow: none;
+        }
+
+        .success-alert {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            padding: 16px 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            display: none;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 12px rgba(76,175,80,0.3);
+        }
+        
+        .success-alert.show { display: flex; }
+
+        @media (max-width: 768px) {
+            .form-container { padding: 30px; }
+            .header { padding: 35px 30px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 커리어하이 제안서 생성기</h1>
+            <p>실제 PDF 디자인 100% 재현 · 전문가급 PowerPoint 자동 생성</p>
+        </div>
+        
+        <div class="form-container">
+            <form id="proposalForm">
+                
+                <!-- 1. 기본 정보 -->
+                <div class="section">
+                    <div class="section-header">
+                        <div class="section-number">1</div>
+                        <div class="section-title">기본 정보</div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>파트너사명 (학교명) <span class="badge">필수</span></label>
+                        <input type="text" name="partner_name" placeholder="예: 서울대학교" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>프로그램명 <span class="badge">필수</span></label>
+                        <input type="text" name="program_name" 
+                               placeholder="예: 2025 겨울방학 금융권 취업 로드맵 & 실전 완성 캠프" required>
+                        <div class="helper-text">💡 길어도 자동으로 줄바꿈됩니다</div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>날짜 <span class="badge">필수</span></label>
+                        <input type="text" name="date" placeholder="예: 26년 1월" required>
+                    </div>
+                </div>
+
+                <!-- 2. 프로그램 상세 -->
+                <div class="section">
+                    <div class="section-header">
+                        <div class="section-number">2</div>
+                        <div class="section-title">프로그램 상세</div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>프로그램 목표</label>
+                        <textarea name="objectives" placeholder="• 자가진단 체크리스트를 통한 준비 수준 점검
+• 2025년 금융권 채용시장 결산 및 트렌드 분석
+• 필요 자격증, 역량, 경험 중심의 취업 전략 수립"></textarea>
+                        <div class="helper-text">💡 • 또는 - 로 시작하면 자동 불렛 처리</div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>커리큘럼</label>
+                        <textarea name="curriculum" placeholder="1주차: 금융권 이해 및 진로 탐색
+• 금융권 4대 기관 이해 (은행, 증권, 보험, 자산운용)
+• 기관별 비즈니스 모델
+
+2주차: 자기소개서 작성
+• 업종/직무별 작성법
+• AI 활용 실습"></textarea>
+                        <div class="helper-text">💡 주차/회차 표시는 자동으로 굵게 강조됩니다</div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>프로그램 유형</label>
+                        <select name="program_type">
+                            <option value="online">온라인</option>
+                            <option value="offline">오프라인</option>
+                            <option value="hybrid">온·오프라인 병행</option>
+                        </select>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>참여 인원</label>
+                        <input type="number" name="participants" placeholder="예: 100">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>일정</label>
+                        <input type="text" name="schedule" placeholder="예: 2026.1.14 ~ 1.21 / 총 3회">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>강의 시간</label>
+                        <input type="text" name="duration" placeholder="예: 매주 월 13:00-16:00 (3H)">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>강의료 (원)</label>
+                        <input type="number" name="price" placeholder="예: 2000000">
+                        <div class="helper-text">💡 숫자만 입력 (2,000,000원 자동 표시)</div>
+                    </div>
+                </div>
+
+                <!-- 3. 멘토 정보 -->
+                <div class="section">
+                    <div class="section-header">
+                        <div class="section-number">3</div>
+                        <div class="section-title">멘토 정보</div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>멘토명</label>
+                        <input type="text" name="mentor_name" placeholder="예: 박철오">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>멘토 직책</label>
+                        <input type="text" name="mentor_position" placeholder="예: 커리어하이 공동대표">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>멘토 사진 (선택)</label>
+                        <div class="file-upload" id="fileUploadArea">
+                            <input type="file" id="mentorImage" accept="image/*">
+                            <div class="file-upload-icon">📷</div>
+                            <div class="file-upload-text" id="fileName">클릭하거나 드래그하여 사진 선택</div>
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>멘토 경력</label>
+                        <textarea name="mentor_career" placeholder="현) 커리어하이 공동대표
+현) 인하대학교 글로벌경영학과 초빙교수
+전) 마스턴투자운용 인프라본부 팀장
+전) NH-Amundi자산운용 대체투자본부
+연세대학교 천문우주학과/경영학과 졸업"></textarea>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn" id="generateBtn">
+                    ✨ 전문가급 PowerPoint 생성
+                </button>
+                
+                <div class="success-alert" id="successAlert">
+                    <span style="font-size: 24px;">✅</span>
+                    <span>제안서가 생성되어 다운로드됩니다!</span>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+    
+    <script>
+        // 이미지 업로드 처리
+        let mentorImageData = null;
+        
+        document.getElementById('mentorImage').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                document.getElementById('fileName').textContent = `선택됨: ${file.name}`;
+                const reader = new FileReader();
+                reader.onload = function(evt) {
+                    mentorImageData = evt.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // 폼 제출
+        document.getElementById('proposalForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const btn = document.getElementById('generateBtn');
+            const successAlert = document.getElementById('successAlert');
+            
+            btn.disabled = true;
+            btn.textContent = '생성 중... 잠시만 기다려주세요';
+            successAlert.classList.remove('show');
+            
+            const formData = new FormData(e.target);
+            const data = {};
+            formData.forEach((value, key) => { data[key] = value; });
+            
+            try {
+                await generatePPTX(data);
+                successAlert.classList.add('show');
+                setTimeout(() => successAlert.classList.remove('show'), 5000);
+            } catch (error) {
+                alert('오류 발생: ' + error.message);
+                console.error(error);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = '✨ 전문가급 PowerPoint 생성';
+            }
+        });
+        
+        // PowerPoint 생성 (PDF 완벽 재현)
+        async function generatePPTX(data) {
+            let pptx = new PptxGenJS();
+            pptx.layout = 'LAYOUT_16x9';
+            pptx.author = 'CareerHigh';
+            pptx.company = '크래커박스 주식회사';
+            
+            // 색상 시스템 (실제 PDF 기반)
+            const colors = {
+                blue: '0066FF',
+                darkBlue: '004098',
+                lightBlue: 'E8F4FF',
+                gray: '555555',
+                lightGray: 'F4F6F8',
+                white: 'FFFFFF',
+                black: '1A1A1A'
+            };
+            
+            // ========== 슬라이드 1: 표지 (흰색+파란색 박스) ==========
+            let slide1 = pptx.addSlide();
+            slide1.background = { color: colors.white };
+            
+            // 상단 회색 텍스트 (흰색 배경 영역)
+            slide1.addText('금융권 취업의 시작부터 끝까지 함께하는 커리어하이', {
+                x: 0.5, y: 0.3, w: 6, h: 0.25,
+                fontSize: 9, color: colors.gray, fontFace: 'Noto Sans KR'
+            });
+            
+            // 우측 상단 회사 정보
+            slide1.addText('크래커박스 주식회사\n02-786-8600\n김은이 대표 eunyi@careerhigh.co.kr', {
+                x: 6.8, y: 0.25, w: 2.7, h: 0.4,
+                fontSize: 7, color: colors.gray, align: 'right', 
+                lineSpacing: 14, fontFace: 'Noto Sans KR'
+            });
+            
+            // 파란색 박스 (중앙~하단)
+            slide1.addShape(pptx.ShapeType.rect, {
+                x: 0, y: 1.2, w: 10, h: 5.3,
+                fill: { color: colors.blue }
+            });
+            
+            // 파란 박스 내 텍스트들
+            slide1.addText(`[${data.partner_name || ''}]`, {
+                x: 0.5, y: 1.7, w: 9, h: 0.45,
+                fontSize: 18, color: colors.white, bold: true, fontFace: 'Noto Sans KR'
+            });
+            
+            // 프로그램명 (자동 크기 조정)
+            slide1.addText(data.program_name || '', {
+                x: 0.5, y: 2.3, w: 9, h: 1.6,
+                fontSize: 36, color: colors.white, bold: true, 
+                fontFace: 'Noto Sans KR',
+                breakLine: true,
+                fit: 'shrink'  // 자동 축소
+            });
+            
+            slide1.addText('커리어하이 프로그램 제안서', {
+                x: 0.5, y: 4.2, w: 4, h: 0.35,
+                fontSize: 13, color: colors.white, fontFace: 'Noto Sans KR'
+            });
+            
+            slide1.addText(data.date || '', {
+                x: 0.5, y: 4.6, w: 2, h: 0.3,
+                fontSize: 11, color: colors.white, fontFace: 'Noto Sans KR'
+            });
+            
+            // 하단 로고 영역
+            slide1.addText(data.partner_name || '', {
+                x: 0.5, y: 5.9, w: 3, h: 0.4,
+                fontSize: 13, color: colors.white, bold: true, fontFace: 'Noto Sans KR'
+            });
+            
+            slide1.addText('career high\n커리어하이', {
+                x: 7.8, y: 5.8, w: 1.7, h: 0.5,
+                fontSize: 12, color: colors.white, bold: true, 
+                align: 'right', lineSpacing: 8, fontFace: 'Noto Sans KR'
+            });
+            
+            // ========== 슬라이드 2: 목차 ==========
+            let slide2 = pptx.addSlide();
+            
+            slide2.addText('CONTENTS', {
+                x: 0.5, y: 0.45, w: 9, h: 0.4,
+                fontSize: 24, color: colors.black, bold: true, fontFace: 'Noto Sans KR'
+            });
+            
+            slide2.addShape(pptx.ShapeType.rect, {
+                x: 0.5, y: 0.95, w: 9, h: 0.025,
+                fill: { color: colors.blue }
+            });
+            
+            const contents = [
+                { title: '1. 커리어하이 소개', page: '03' },
+                { title: '2. 프로그램 개요', page: '04' },
+                { title: '3. 참여 멘토 프로필', page: '05' }
+            ];
+            
+            let yPos = 1.6;
+            contents.forEach((item, idx) => {
+                // 숫자 원형
+                slide2.addShape(pptx.ShapeType.ellipse, {
+                    x: 0.65, y: yPos - 0.05, w: 0.45, h: 0.45,
+                    fill: { color: colors.blue }
+                });
+                
+                slide2.addText(String(idx + 1), {
+                    x: 0.65, y: yPos + 0.05, w: 0.45, h: 0.3,
+                    fontSize: 16, color: colors.white, bold: true, 
+                    align: 'center', fontFace: 'Noto Sans KR'
+                });
+                
+                slide2.addText(item.title, {
+                    x: 1.3, y: yPos + 0.05, w: 7, h: 0.35,
+                    fontSize: 16, color: colors.black, fontFace: 'Noto Sans KR'
+                });
+                
+                slide2.addText(item.page, {
+                    x: 8.7, y: yPos + 0.05, w: 0.7, h: 0.35,
+                    fontSize: 14, color: colors.blue, bold: true, 
+                    align: 'right', fontFace: 'Noto Sans KR'
+                });
+                
+                yPos += 0.65;
+            });
+            
+            slide2.addText('금융권 취업이 쉬워지는 수업, 커리어하이', {
+                x: 0, y: 6.3, w: 10, h: 0.2,
+                fontSize: 9, color: colors.white, align: 'center',
+                fill: { color: colors.blue }, fontFace: 'Noto Sans KR'
+            });
+            
+            // ========== 슬라이드 3: 커리어하이 소개 ==========
+            let slide3 = pptx.addSlide();
+            
+            slide3.addText('1. 커리어하이 소개', {
+                x: 0.5, y: 0.45, w: 9, h: 0.4,
+                fontSize: 24, color: colors.blue, bold: true, fontFace: 'Noto Sans KR'
+            });
+            
+            slide3.addShape(pptx.ShapeType.rect, {
+                x: 0.5, y: 0.95, w: 9, h: 0.025,
+                fill: { color: colors.blue }
+            });
+            
+            // 소개 박스
+            slide3.addShape(pptx.ShapeType.rect, {
+                x: 0.5, y: 1.35, w: 9, h: 1.0,
+                fill: { color: colors.lightBlue },
+                line: { color: colors.blue, width: 1 }
+            });
+            
+            slide3.addText('금융권 스킬링 스타트업, 커리어하이', {
+                x: 0.7, y: 1.5, w: 8.6, h: 0.32,
+                fontSize: 16, color: colors.blue, bold: true, fontFace: 'Noto Sans KR'
+            });
+            
+            slide3.addText('커리어하이는 2020년 설립 이후 금융 실무 역량 개발에 집중하며\n변화하는 채용 트렌드에 맞춘 교육을 제공해 왔습니다.', {
+                x: 0.7, y: 1.9, w: 8.6, h: 0.38,
+                fontSize: 11, color: colors.gray, lineSpacing: 16, fontFace: 'Noto Sans KR'
+            });
+            
+            // 실적 박스 4개
+            const stats = [
+                { num: '90%+', label: '취업률' },
+                { num: '37개', label: '협업 대학' },
+                { num: '80,000명', label: '누적 수강생' },
+                { num: '500회+', label: '특강 제공' }
+            ];
+            
+            stats.forEach((stat, idx) => {
+                const xPos = 0.5 + (idx * 2.35);
+                
+                slide3.addShape(pptx.ShapeType.rect, {
+                    x: xPos, y: 2.85, w: 2.1, h: 1.2,
+                    fill: { color: colors.lightGray },
+                    line: { color: colors.gray + '40', width: 0.5 }
+                });
+                
+                slide3.addText(stat.num, {
+                    x: xPos, y: 3.1, w: 2.1, h: 0.45,
+                    fontSize: 26, color: colors.blue, bold: true, 
+                    align: 'center', fontFace: 'Noto Sans KR'
+                });
+                
+                slide3.addText(stat.label, {
+                    x: xPos, y: 3.6, w: 2.1, h: 0.28,
+                    fontSize: 12, color: colors.gray, align: 'center', fontFace: 'Noto Sans KR'
+                });
+            });
+            
+            slide3.addText('금융권 취업이 쉬워지는 수업, 커리어하이', {
+                x: 0, y: 6.3, w: 10, h: 0.2,
+                fontSize: 9, color: colors.white, align: 'center',
+                fill: { color: colors.blue }, fontFace: 'Noto Sans KR'
+            });
+            
+            // ========== 슬라이드 4: 프로그램 개요 ==========
+            let slide4 = pptx.addSlide();
+            
+            slide4.addText('2. 프로그램 개요', {
+                x: 0.5, y: 0.45, w: 9, h: 0.4,
+                fontSize: 24, color: colors.blue, bold: true, fontFace: 'Noto Sans KR'
+            });
+            
+            slide4.addShape(pptx.ShapeType.rect, {
+                x: 0.5, y: 0.95, w: 9, h: 0.025,
+                fill: { color: colors.blue }
+            });
+            
+            // 테이블 (동적 높이)
+            const programType = data.program_type === 'online' ? '온라인' : 
+                               data.program_type === 'offline' ? '오프라인' : '온·오프라인 병행';
+            
+            const rows = [
+                [
+                    { text: '프로그램명', options: { fill: colors.lightBlue, bold: true, fontSize: 11 } },
+                    { text: data.program_name || '', options: { fontSize: 11 } }
+                ],
+                [
+                    { text: '프로그램 목표', options: { fill: colors.lightBlue, bold: true, fontSize: 11 } },
+                    { text: data.objectives || '', options: { fontSize: 10, valign: 'top' } }
+                ],
+                [
+                    { text: '프로그램 유형', options: { fill: colors.lightBlue, bold: true, fontSize: 11 } },
+                    { text: programType, options: { fontSize: 11 } }
+                ],
+                [
+                    { text: '일정', options: { fill: colors.lightBlue, bold: true, fontSize: 11 } },
+                    { text: data.schedule || '', options: { fontSize: 11 } }
+                ],
+                [
+                    { text: '강의 시간', options: { fill: colors.lightBlue, bold: true, fontSize: 11 } },
+                    { text: data.duration || '', options: { fontSize: 11 } }
+                ],
+                [
+                    { text: '대상 및 인원', options: { fill: colors.lightBlue, bold: true, fontSize: 11 } },
+                    { text: `${data.partner_name || ''} 재학생 / ${data.participants || ''}명`, options: { fontSize: 11 } }
+                ],
+                [
+                    { text: '멘토', options: { fill: colors.lightBlue, bold: true, fontSize: 11 } },
+                    { text: data.mentor_name || '', options: { fontSize: 11 } }
+                ],
+                [
+                    { text: '강의료', options: { fill: colors.lightBlue, bold: true, fontSize: 11 } },
+                    { text: data.price ? `${Number(data.price).toLocaleString()}원` : '', options: { fontSize: 11 } }
+                ]
+            ];
+            
+            // 동적 행 높이 (목표만 크게)
+            const rowHeights = [0.55, 1.4, 0.55, 0.55, 0.55, 0.55, 0.55, 0.55];
+            
+            slide4.addTable(rows, {
+                x: 0.5, y: 1.3, w: 9, 
+                colW: [1.7, 7.3],
+                rowH: rowHeights,
+                border: { pt: 0.5, color: colors.gray + '50' },
+                fontFace: 'Noto Sans KR'
+            });
+            
+            slide4.addText('금융권 취업이 쉬워지는 수업, 커리어하이', {
+                x: 0, y: 6.3, w: 10, h: 0.2,
+                fontSize: 9, color: colors.white, align: 'center',
+                fill: { color: colors.blue }, fontFace: 'Noto Sans KR'
+            });
+            
+            // ========== 슬라이드 5: 커리큘럼 ==========
+            let slide5 = pptx.addSlide();
+            
+            slide5.addText('프로그램 커리큘럼', {
+                x: 0.5, y: 0.45, w: 9, h: 0.4,
+                fontSize: 24, color: colors.blue, bold: true, fontFace: 'Noto Sans KR'
+            });
+            
+            slide5.addShape(pptx.ShapeType.rect, {
+                x: 0.5, y: 0.95, w: 9, h: 0.025,
+                fill: { color: colors.blue }
+            });
+            
+            // 커리큘럼 박스 (동적 높이)
+            const curriculumText = data.curriculum || '커리큘럼 내용이 입력되지 않았습니다.';
+            const lines = curriculumText.split('\n').filter(l => l.trim());
+            const boxHeight = Math.min(4.8, Math.max(2.5, lines.length * 0.42));
+            
+            slide5.addShape(pptx.ShapeType.rect, {
+                x: 0.5, y: 1.3, w: 9, h: boxHeight,
+                fill: { color: colors.lightBlue },
+                line: { color: colors.blue, width: 1.5 }
+            });
+            
+            // 텍스트 파싱 및 렌더링
+            let currY = 1.5;
+            lines.forEach(line => {
+                const isTitle = line.includes(':') || line.includes('주차') || line.includes('회차');
+                
+                if (isTitle) {
+                    slide5.addText(line, {
+                        x: 0.7, y: currY, w: 8.6, h: 0.35,
+                        fontSize: 13, bold: true, color: colors.blue, fontFace: 'Noto Sans KR'
+                    });
+                    currY += 0.45;
+                } else {
+                    slide5.addText(line, {
+                        x: 0.9, y: currY, w: 8.4, h: 0.32,
+                        fontSize: 11, color: colors.gray,
+                        bullet: { code: '2022' }, fontFace: 'Noto Sans KR'
+                    });
+                    currY += 0.38;
+                }
+            });
+            
+            slide5.addText('금융권 취업이 쉬워지는 수업, 커리어하이', {
+                x: 0, y: 6.3, w: 10, h: 0.2,
+                fontSize: 9, color: colors.white, align: 'center',
+                fill: { color: colors.blue }, fontFace: 'Noto Sans KR'
+            });
+            
+            // ========== 슬라이드 6: 멘토 프로필 ==========
+            let slide6 = pptx.addSlide();
+            
+            slide6.addText('3. 참여 멘토 프로필', {
+                x: 0.5, y: 0.45, w: 9, h: 0.4,
+                fontSize: 24, color: colors.blue, bold: true, fontFace: 'Noto Sans KR'
+            });
+            
+            slide6.addShape(pptx.ShapeType.rect, {
+                x: 0.5, y: 0.95, w: 9, h: 0.025,
+                fill: { color: colors.blue }
+            });
+            
+            slide6.addShape(pptx.ShapeType.rect, {
+                x: 0.5, y: 1.3, w: 9, h: 0.36,
+                fill: { color: colors.lightBlue }
+            });
+            
+            slide6.addText('멘토 소개', {
+                x: 0.7, y: 1.4, w: 8.6, h: 0.25,
+                fontSize: 14, color: colors.black, bold: true, fontFace: 'Noto Sans KR'
+            });
+            
+            // 사진 처리
+            if (mentorImageData) {
+                slide6.addImage({
+                    data: mentorImageData,
+                    x: 0.75, y: 1.9, w: 2.2, h: 2.8
+                });
+            } else {
+                slide6.addShape(pptx.ShapeType.rect, {
+                    x: 0.75, y: 1.9, w: 2.2, h: 2.8,
+                    fill: { color: colors.lightGray }
+                });
+                slide6.addText('사진 없음', {
+                    x: 0.75, y: 3.1, w: 2.2, h: 0.3,
+                    fontSize: 10, color: colors.gray, align: 'center', fontFace: 'Noto Sans KR'
+                });
+            }
+            
+            // 멘토 정보
+            slide6.addText(data.mentor_name || '멘토명 미입력', {
+                x: 3.2, y: 1.9, w: 6.1, h: 0.4,
+                fontSize: 22, color: colors.blue, bold: true, fontFace: 'Noto Sans KR'
+            });
+            
+            slide6.addText(data.mentor_position || '', {
+                x: 3.2, y: 2.4, w: 6.1, h: 0.32,
+                fontSize: 14, color: colors.gray, fontFace: 'Noto Sans KR'
+            });
+            
+            // 경력 파싱
+            const careerLines = (data.mentor_career || '').split('\n');
+            let careerY = 2.85;
+            careerLines.forEach(line => {
+                slide6.addText(line, {
+                    x: 3.2, y: careerY, w: 6.1, h: 0.3,
+                    fontSize: 11, color: colors.gray, fontFace: 'Noto Sans KR'
+                });
+                careerY += 0.33;
+            });
+            
+            slide6.addText('금융권 취업이 쉬워지는 수업, 커리어하이', {
+                x: 0, y: 6.3, w: 10, h: 0.2,
+                fontSize: 9, color: colors.white, align: 'center',
+                fill: { color: colors.blue }, fontFace: 'Noto Sans KR'
+            });
+            
+            // ========== 슬라이드 7: 엔딩 (레이아웃 충돌 해결) ==========
+            let slide7 = pptx.addSlide();
+            slide7.background = { color: colors.blue };
+            
+            slide7.addText('취업이 쉬워지는 수업', {
+                x: 1, y: 2.2, w: 8, h: 0.45,
+                fontSize: 20, color: colors.white, align: 'center',
+                fontFace: 'Noto Sans KR'
+            });
+            
+            slide7.addText('career high', {
+                x: 1, y: 2.8, w: 8, h: 0.9,
+                fontSize: 48, color: colors.white, bold: true, 
+                align: 'center', fontFace: 'Noto Sans KR'
+            });
+            
+            slide7.addText('커리어하이', {
+                x: 1, y: 3.9, w: 8, h: 0.5,
+                fontSize: 22, color: colors.white, bold: true, 
+                align: 'center', fontFace: 'Noto Sans KR'
+            });
+            
+            // 파일 저장
+            const filename = `커리어하이_제안서_${data.partner_name || '학교'}_${data.date || new Date().toISOString().slice(0,10)}.pptx`;
+            await pptx.writeFile({ fileName: filename });
+        }
+    </script>
+</body>
+</html>
